@@ -1,0 +1,687 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>EE Grade 1 — Listening & Reading Test</title>
+<style>
+  :root{
+    --cream:#FFF8EE;
+    --ink:#2E2A26;
+    --orange:#F2994A;
+    --orange-dark:#E07A2C;
+    --green:#4CAF7D;
+    --red:#E85C4A;
+    --blue:#4A90D9;
+    --card:#FFFFFF;
+    --line:#F0DFC5;
+  }
+  *{box-sizing:border-box;}
+  body{
+    margin:0;
+    font-family:'Trebuchet MS','Segoe UI',Verdana,sans-serif;
+    background:var(--cream);
+    color:var(--ink);
+    padding-bottom:80px;
+  }
+  header{
+    background:linear-gradient(135deg,var(--orange),var(--orange-dark));
+    color:#fff;
+    padding:28px 20px 22px;
+    text-align:center;
+    border-radius:0 0 28px 28px;
+    box-shadow:0 4px 14px rgba(0,0,0,.12);
+  }
+  header h1{margin:0 0 4px;font-size:1.6rem;}
+  header p{margin:0;opacity:.9;font-size:.95rem;}
+
+  .wrap{max-width:900px;margin:0 auto;padding:18px;}
+
+  .info-card{
+    background:var(--card);
+    border-radius:16px;
+    padding:16px 20px;
+    margin:-30px auto 20px;
+    max-width:860px;
+    box-shadow:0 3px 10px rgba(0,0,0,.08);
+    display:flex;
+    gap:16px;
+    flex-wrap:wrap;
+  }
+  .info-card label{font-size:.85rem;color:#8a7a63;display:block;margin-bottom:3px;}
+  .info-card input{
+    border:2px solid var(--line);
+    border-radius:10px;
+    padding:8px 10px;
+    font-size:1rem;
+    font-family:inherit;
+    width:200px;
+  }
+
+  .section-divider{
+    text-align:center;
+    margin:34px 0 18px;
+  }
+  .section-divider h1{
+    display:inline-block;
+    background:linear-gradient(135deg,var(--blue),#3672ad);
+    color:#fff;
+    padding:10px 26px;
+    border-radius:30px;
+    font-size:1.3rem;
+    box-shadow:0 4px 10px rgba(0,0,0,.12);
+  }
+
+  .reading-passage{
+    background:#FFFCF6;
+    border:1px solid var(--line);
+    border-radius:12px;
+    padding:16px 18px;
+    line-height:1.9;
+    font-size:1.05rem;
+  }
+  .blank-inline{
+    display:inline-block;
+    background:#FDF1E1;
+    border-radius:8px;
+    padding:2px 6px;
+    margin:0 2px;
+  }
+  .blank-inline input{
+    border:none;
+    border-bottom:2px solid var(--orange);
+    background:transparent;
+    font-family:inherit;
+    font-size:1rem;
+    font-weight:bold;
+    text-align:center;
+    width:90px;
+    padding:2px 4px;
+  }
+  .blank-inline input.ok{border-bottom-color:var(--green);color:var(--green);}
+  .blank-inline input.bad{border-bottom-color:var(--red);color:var(--red);}
+  .blank-inline .fb{font-size:.85rem;font-weight:bold;margin-left:4px;}
+  .blank-inline .fb.ok{color:var(--green);}
+  .blank-inline .fb.bad{color:var(--red);}
+
+  .read1-row{display:flex;align-items:center;gap:14px;flex-wrap:wrap;}
+  .read1-row img{width:64px;height:64px;object-fit:cover;border-radius:10px;border:1px solid var(--line);}
+
+  .part{
+    background:var(--card);
+    border-radius:18px;
+    padding:20px;
+    margin-bottom:22px;
+    box-shadow:0 3px 10px rgba(0,0,0,.06);
+    border:1px solid var(--line);
+  }
+  .part h2{
+    display:flex;
+    align-items:center;
+    gap:10px;
+    color:var(--orange-dark);
+    font-size:1.25rem;
+    margin-top:0;
+  }
+  .part h2 .badge{
+    background:var(--orange);
+    color:#fff;
+    width:32px;height:32px;
+    border-radius:50%;
+    display:flex;align-items:center;justify-content:center;
+    font-size:1rem;
+    flex-shrink:0;
+  }
+  .instruction{
+    background:#FDF1E1;
+    border:1px dashed var(--orange);
+    border-radius:10px;
+    padding:8px 12px;
+    font-size:.9rem;
+    margin-bottom:14px;
+    color:#7a5a30;
+  }
+
+  audio{width:100%;margin-bottom:16px;border-radius:30px;}
+
+  .img-wrap{
+    position:relative;
+    width:100%;
+    border-radius:12px;
+    overflow:hidden;
+    border:1px solid var(--line);
+    margin-bottom:16px;
+  }
+  .img-wrap img{display:block;width:100%;height:auto;}
+  .num-badge{
+    position:absolute;
+    transform:translate(-50%,-50%);
+    background:var(--blue);
+    color:#fff;
+    width:28px;height:28px;
+    border-radius:50%;
+    display:flex;align-items:center;justify-content:center;
+    font-weight:bold;
+    font-size:.85rem;
+    box-shadow:0 2px 5px rgba(0,0,0,.3);
+    border:2px solid #fff;
+  }
+
+  .q{
+    margin-bottom:14px;
+    padding:12px;
+    border-radius:10px;
+    background:#FFFCF6;
+  }
+  .q .qtext{font-weight:bold;margin-bottom:8px;}
+  .q select, .q input[type=text]{
+    border:2px solid var(--line);
+    border-radius:8px;
+    padding:8px 10px;
+    font-size:1rem;
+    font-family:inherit;
+    width:100%;
+    max-width:280px;
+  }
+  .choices{display:flex;gap:10px;flex-wrap:wrap;}
+  .choices label{
+    border:2px solid var(--line);
+    border-radius:10px;
+    padding:6px 14px;
+    cursor:pointer;
+    font-weight:bold;
+    user-select:none;
+  }
+  .choices input{margin-right:6px;}
+  .choices label:has(input:checked){
+    background:var(--orange);
+    border-color:var(--orange-dark);
+    color:#fff;
+  }
+
+  .color-choices{display:flex;gap:10px;flex-wrap:wrap;}
+  .swatch{
+    width:38px;height:38px;
+    border-radius:50%;
+    border:3px solid var(--line);
+    cursor:pointer;
+    display:inline-block;
+  }
+  .swatch.selected{border-color:var(--ink);box-shadow:0 0 0 2px #fff inset,0 0 0 4px var(--ink);}
+
+  .q.correct{background:#E8F7EE;border:2px solid var(--green);}
+  .q.wrong{background:#FDECEA;border:2px solid var(--red);}
+  .result-tag{font-size:.85rem;font-weight:bold;margin-top:6px;}
+  .result-tag.ok{color:var(--green);}
+  .result-tag.bad{color:var(--red);}
+
+  .submit-bar{
+    position:sticky;
+    bottom:0;
+    background:var(--cream);
+    padding:14px 0 0;
+  }
+  #submitBtn{
+    display:block;
+    width:100%;
+    max-width:860px;
+    margin:0 auto;
+    background:var(--green);
+    color:#fff;
+    border:none;
+    padding:16px;
+    font-size:1.1rem;
+    font-weight:bold;
+    border-radius:14px;
+    cursor:pointer;
+    box-shadow:0 4px 10px rgba(0,0,0,.15);
+  }
+  #submitBtn:active{transform:translateY(1px);}
+
+  #scoreBox{
+    max-width:860px;
+    margin:16px auto;
+    background:var(--card);
+    border-radius:18px;
+    padding:22px;
+    text-align:center;
+    box-shadow:0 3px 10px rgba(0,0,0,.08);
+    display:none;
+  }
+  #scoreBox h2{margin:0 0 6px;color:var(--orange-dark);}
+  #scoreBox .big{font-size:2.4rem;font-weight:bold;color:var(--green);}
+</style>
+</head>
+<body>
+
+<header>
+  <h1>🎧 English Explorers — Grade 1</h1>
+  <p>Listening &amp; Reading Test</p>
+</header>
+
+<div class="wrap">
+
+  <div class="info-card">
+    <div>
+      <label>Full name</label>
+      <input type="text" id="studentName" placeholder="Your name">
+    </div>
+    <div>
+      <label>Date</label>
+      <input type="text" id="testDate" placeholder="dd/mm/yyyy">
+    </div>
+    <div>
+      <label>Parent's phone number</label>
+      <input type="tel" id="parentPhone" placeholder="e.g. 0912345678">
+    </div>
+  </div>
+
+  <div class="section-divider">
+    <h1>🎧 Listening Test</h1>
+  </div>
+
+  <div class="instruction" style="max-width:860px;margin:0 auto 16px;text-align:center;">
+    🎧 Press play and listen carefully — this recording covers <b>Part 1 to Part 4</b>. You can pause/rewind if needed.
+  </div>
+  <div class="part" style="padding:14px 20px;">
+    <audio controls src="audio/listening-full.m4a" style="margin-bottom:0;"></audio>
+  </div>
+
+  <!-- PART 1 -->
+  <div class="part">
+    <h2><span class="badge">1</span> Listen and write the correct name</h2>
+    <div class="img-wrap" id="p1imgwrap">
+      <img src="media/part1.png" alt="Part 1 picture">
+      <div class="num-badge" style="left:32.3%;top:25.7%;">1</div>
+      <div class="num-badge" style="left:47.5%;top:26.3%;">2</div>
+      <div class="num-badge" style="left:79.8%;top:29.2%;">3</div>
+      <div class="num-badge" style="left:12.7%;top:86.5%;">4</div>
+      <div class="num-badge" style="left:42.6%;top:95.5%;">5</div>
+    </div>
+    <div id="part1-questions"></div>
+  </div>
+
+  <!-- PART 2 -->
+  <div class="part">
+    <h2><span class="badge">2</span> Listen and write a name or a number</h2>
+    <div class="instruction">Read the question. Listen and write a name or a number.</div>
+    <div class="img-wrap"><img src="media/part2.png" alt="Part 2 picture and questions"></div>
+    <div id="part2-questions"></div>
+  </div>
+
+  <!-- PART 3 -->
+  <div class="part">
+    <h2><span class="badge">3</span> Listen and tick the box</h2>
+    <div class="instruction">Look at the pictures below, listen to the audio, then choose A, B or C.</div>
+    <div class="img-wrap"><img src="media/part3.png" alt="Part 3 picture choices"></div>
+    <div id="part3-questions"></div>
+  </div>
+
+  <!-- PART 4 -->
+  <div class="part">
+    <h2><span class="badge">4</span> Listen and colour</h2>
+    <div class="instruction">Look at the numbered chickens in the picture, listen to the audio, then pick the correct colour for each one.</div>
+    <div class="img-wrap">
+      <img src="media/part4.png" alt="Part 4 picture">
+      <div class="num-badge" style="left:14.0%;top:37.4%;">1</div>
+      <div class="num-badge" style="left:50.6%;top:25.4%;">2</div>
+      <div class="num-badge" style="left:59.7%;top:38.3%;">3</div>
+      <div class="num-badge" style="left:19.2%;top:85.3%;">4</div>
+      <div class="num-badge" style="left:83.2%;top:80.2%;">5</div>
+    </div>
+    <div id="part4-questions"></div>
+  </div>
+
+  <div class="section-divider">
+    <h1>📖 Reading Test</h1>
+  </div>
+
+  <!-- READING PART 1 -->
+  <div class="part">
+    <h2><span class="badge">1</span> Look and read. Tick the box.</h2>
+    <div class="instruction">Read each sentence and look at the picture. Choose <b>Right</b> if the sentence matches the picture, or <b>Wrong</b> if it doesn't.</div>
+    <div id="read1-questions"></div>
+  </div>
+
+  <!-- READING PART 2 -->
+  <div class="part">
+    <h2><span class="badge">2</span> Look and read. Write Yes or No.</h2>
+    <div class="instruction">Look at the picture below and read each sentence. Write Yes if it's true, or No if it's not true.</div>
+    <div class="img-wrap"><img src="media/read2_scene.png" alt="Reading part 2 picture"></div>
+    <div id="read2-questions"></div>
+  </div>
+
+  <!-- READING PART 3 -->
+  <div class="part">
+    <h2><span class="badge">3</span> Read and choose a word from the box.</h2>
+    <div class="instruction">Read the passage. Choose the correct word from the box below for each blank (1–5). Each word can only be used once — two words are extra and not needed.</div>
+    <div class="img-wrap" style="max-width:420px;"><img src="media/read3_wordbank.png" alt="Word bank: monkeys, trees, places, hot, seeds, plants, fruit, dog"></div>
+    <div class="reading-passage">
+      <h3 style="text-align:center;color:var(--orange-dark);">FRUIT AND ANIMALS</h3>
+      <p>Many animals eat fruit. Birds, <b>monkeys</b> and mice eat fruit.</p>
+      <p>Animals eat fruit in the <span class="blank-inline">(1) <input type="text" id="read3-0" size="8"></span> and on the ground.</p>
+      <p>There are many different types of fruit. Different types of fruit grow in different places. Bananas and mangoes grow in hot, rainy <span class="blank-inline">(2) <input type="text" id="read3-1" size="8"></span>.</p>
+      <p>Lemons and oranges grow in <span class="blank-inline">(3) <input type="text" id="read3-2" size="8"></span> places. Apples and strawberries grow in cool places.</p>
+      <p>Some animals carry fruit to a new place. Then they eat it. They drop fruit <span class="blank-inline">(4) <input type="text" id="read3-3" size="8"></span> on the ground. New plants grow from the seeds. It's good for <span class="blank-inline">(5) <input type="text" id="read3-4" size="8"></span> to grow in a new place.</p>
+    </div>
+    <div id="read3-questions"></div>
+  </div>
+
+  <div class="submit-bar">
+    <button id="submitBtn">✅ Submit &amp; Check my answers</button>
+  </div>
+
+  <div id="scoreBox">
+    <h2>Your result</h2>
+    <div class="big" id="scoreBig">0 / 20</div>
+    <p id="scoreMsg"></p>
+    <p id="emailStatus" style="font-size:.9rem;color:#8a7a63;"></p>
+  </div>
+
+</div>
+
+<script>
+/* ---------- ANSWER KEY ---------- */
+const part1Answers = ["Dan","Bill","Sam","May","Eva"]; // box 1..5
+const part1Options = ["Dan","Sam","May","Eva","Bill"];
+
+const part2Answers = [
+  ["alice"],
+  ["14","fourteen"],
+  ["2","two"],
+  ["sky"],
+  ["sue"]
+];
+
+const part3Answers = ["B","A","C","C","A"];
+
+const part4Answers = ["brown","gray","yellow","purple","red"];
+const colorMap = {
+  brown:"#8B5A2B",
+  gray:"#9E9E9E",
+  yellow:"#F5D505",
+  purple:"#6A1B7A",
+  red:"#E23B2E"
+};
+
+/* Reading answer key */
+const read1Items = [
+  {img:"media/read1_1.png", text:"This is a meatball.", ans:"Wrong"},
+  {img:"media/read1_2.png", text:"These are balloons.", ans:"Right"},
+  {img:"media/read1_3.png", text:"This is a living room.", ans:"Wrong"},
+  {img:"media/read1_4.png", text:"These are grapes.", ans:"Right"},
+  {img:"media/read1_5.png", text:"This is a polar bear.", ans:"Right"}
+];
+
+const read2Items = [
+  {text:"1. The woman is in a yellow car.", ans:"Yes"},
+  {text:"2. One of the boys is walking on the street.", ans:"Yes"},
+  {text:"3. The bats are flying.", ans:"No"},
+  {text:"4. The boy with a cap is skateboarding.", ans:"Yes"},
+  {text:"5. The girl with green hair is holding a box.", ans:"No"}
+];
+
+const read3Answers = [
+  ["trees"],
+  ["places"],
+  ["hot"],
+  ["seeds"],
+  ["plants"]
+];
+
+/* ---------- BUILD PART 1 ---------- */
+const p1c = document.getElementById("part1-questions");
+part1Answers.forEach((ans,i)=>{
+  const div = document.createElement("div");
+  div.className="q";
+  div.innerHTML = `<div class="qtext">Box ${i+1}</div>
+    <select id="p1-${i}">
+      <option value="">-- choose a name --</option>
+      ${part1Options.map(o=>`<option value="${o}">${o}</option>`).join("")}
+    </select>`;
+  p1c.appendChild(div);
+});
+
+/* ---------- BUILD PART 2 ---------- */
+const p2Questions = [
+  "1. What's the girl's name?",
+  "2. How old is the girl?",
+  "3. How many bikes does the woman have?",
+  "4. What's the school's name?",
+  "5. What's the woman's name?"
+];
+const p2c = document.getElementById("part2-questions");
+p2Questions.forEach((qt,i)=>{
+  const div = document.createElement("div");
+  div.className="q";
+  div.innerHTML = `<div class="qtext">${qt}</div>
+    <input type="text" id="p2-${i}" placeholder="Your answer">`;
+  p2c.appendChild(div);
+});
+
+/* ---------- BUILD PART 3 ---------- */
+const p3Questions = [
+  "1. What is Sue having for lunch now?",
+  "2. Which is May's favourite class?",
+  "3. Which boy is Bill?",
+  "4. Where is Mr Tom?",
+  "5. Which picture is Lucy looking at?"
+];
+const p3c = document.getElementById("part3-questions");
+p3Questions.forEach((qt,i)=>{
+  const div = document.createElement("div");
+  div.className="q";
+  div.innerHTML = `<div class="qtext">${qt}</div>
+    <div class="choices">
+      ${["A","B","C"].map(o=>`<label><input type="radio" name="p3-${i}" value="${o}">${o}</label>`).join("")}
+    </div>`;
+  p3c.appendChild(div);
+});
+
+/* ---------- BUILD PART 4 ---------- */
+const p4c = document.getElementById("part4-questions");
+part4Answers.forEach((ans,i)=>{
+  const div = document.createElement("div");
+  div.className="q";
+  div.innerHTML = `<div class="qtext">Chicken ${i+1} — what colour?</div>
+    <div class="color-choices" id="p4-${i}">
+      ${Object.keys(colorMap).map(c=>`<span class="swatch" data-color="${c}" style="background:${colorMap[c]}"></span>`).join("")}
+    </div>`;
+  p4c.appendChild(div);
+});
+document.querySelectorAll(".color-choices").forEach(group=>{
+  group.addEventListener("click",e=>{
+    if(!e.target.classList.contains("swatch")) return;
+    group.querySelectorAll(".swatch").forEach(s=>s.classList.remove("selected"));
+    e.target.classList.add("selected");
+    group.dataset.chosen = e.target.dataset.color;
+  });
+});
+
+/* ---------- BUILD READING PART 1 ---------- */
+const r1c = document.getElementById("read1-questions");
+read1Items.forEach((item,i)=>{
+  const div = document.createElement("div");
+  div.className="q";
+  div.innerHTML = `<div class="read1-row">
+      <img src="${item.img}" alt="picture ${i+1}">
+      <div>
+        <div class="qtext">${i+1}. ${item.text}</div>
+        <div class="choices">
+          <label><input type="radio" name="r1-${i}" value="Right">A. Right</label>
+          <label><input type="radio" name="r1-${i}" value="Wrong">B. Wrong</label>
+        </div>
+      </div>
+    </div>`;
+  r1c.appendChild(div);
+});
+
+/* ---------- BUILD READING PART 2 ---------- */
+const r2c = document.getElementById("read2-questions");
+read2Items.forEach((item,i)=>{
+  const div = document.createElement("div");
+  div.className="q";
+  div.innerHTML = `<div class="qtext">${item.text}</div>
+    <div class="choices">
+      <label><input type="radio" name="r2-${i}" value="Yes">Yes</label>
+      <label><input type="radio" name="r2-${i}" value="No">No</label>
+    </div>`;
+  r2c.appendChild(div);
+});
+
+/* ---------- GRADING ---------- */
+document.getElementById("submitBtn").addEventListener("click",()=>{
+  const studentName = document.getElementById("studentName").value.trim();
+  const parentPhone = document.getElementById("parentPhone").value.trim();
+  if(!studentName || !parentPhone){
+    alert("Please fill in Full name and Parent's phone number at the top before submitting.");
+    document.getElementById("studentName").scrollIntoView({behavior:"smooth", block:"center"});
+    return;
+  }
+
+  let score = 0;
+  let listeningScore = 0;
+  let readingScore = 0;
+  const total = 35;
+
+  // Part 1
+  part1Answers.forEach((ans,i)=>{
+    const sel = document.getElementById(`p1-${i}`);
+    const qDiv = sel.closest(".q");
+    const ok = sel.value === ans;
+    markQ(qDiv, ok, `Correct answer: ${ans}`);
+    if(ok){score++; listeningScore++;}
+  });
+
+  // Part 2
+  part2Answers.forEach((accepted,i)=>{
+    const inp = document.getElementById(`p2-${i}`);
+    const qDiv = inp.closest(".q");
+    const val = (inp.value||"").trim().toLowerCase();
+    const ok = accepted.includes(val);
+    markQ(qDiv, ok, `Correct answer: ${accepted[0]}`);
+    if(ok){score++; listeningScore++;}
+  });
+
+  // Part 3
+  part3Answers.forEach((ans,i)=>{
+    const radios = document.getElementsByName(`p3-${i}`);
+    const qDiv = radios[0].closest(".q");
+    let chosen = "";
+    radios.forEach(r=>{if(r.checked) chosen=r.value;});
+    const ok = chosen === ans;
+    markQ(qDiv, ok, `Correct answer: ${ans}`);
+    if(ok){score++; listeningScore++;}
+  });
+
+  // Part 4
+  part4Answers.forEach((ans,i)=>{
+    const group = document.getElementById(`p4-${i}`);
+    const qDiv = group.closest(".q");
+    const chosen = group.dataset.chosen || "";
+    const ok = chosen === ans;
+    markQ(qDiv, ok, `Correct colour: ${ans}`);
+    if(ok){score++; listeningScore++;}
+  });
+
+  // Reading Part 1
+  read1Items.forEach((item,i)=>{
+    const radios = document.getElementsByName(`r1-${i}`);
+    const qDiv = radios[0].closest(".q");
+    let chosen = "";
+    radios.forEach(r=>{if(r.checked) chosen=r.value;});
+    const ok = chosen === item.ans;
+    markQ(qDiv, ok, `Correct answer: ${item.ans}`);
+    if(ok){score++; readingScore++;}
+  });
+
+  // Reading Part 2
+  read2Items.forEach((item,i)=>{
+    const radios = document.getElementsByName(`r2-${i}`);
+    const qDiv = radios[0].closest(".q");
+    let chosen = "";
+    radios.forEach(r=>{if(r.checked) chosen=r.value;});
+    const ok = chosen === item.ans;
+    markQ(qDiv, ok, `Correct answer: ${item.ans}`);
+    if(ok){score++; readingScore++;}
+  });
+
+  // Reading Part 3
+  read3Answers.forEach((accepted,i)=>{
+    const inp = document.getElementById(`read3-${i}`);
+    const val = (inp.value||"").trim().toLowerCase();
+    const ok = accepted.includes(val);
+    inp.classList.remove("ok","bad");
+    inp.classList.add(ok?"ok":"bad");
+    let fb = inp.parentElement.querySelector(".fb");
+    if(!fb){
+      fb = document.createElement("span");
+      fb.className="fb";
+      inp.parentElement.appendChild(fb);
+    }
+    fb.className = "fb " + (ok?"ok":"bad");
+    fb.textContent = ok ? "✔" : `✘ (${accepted[0]})`;
+    if(ok){score++; readingScore++;}
+  });
+
+  document.getElementById("scoreBox").style.display="block";
+  document.getElementById("scoreBig").textContent = `${score} / ${total}`;
+  let msg = "";
+  if(score>=32) msg="Excellent work! 🌟";
+  else if(score>=25) msg="Great job! 👍";
+  else if(score>=18) msg="Good try, keep practising! 💪";
+  else msg="Let's review the lesson and try once more! 🎧📖";
+  document.getElementById("scoreMsg").textContent = msg;
+  document.getElementById("scoreBox").scrollIntoView({behavior:"smooth"});
+
+  /* ---- send result by email via FormSubmit ---- */
+  const emailStatus = document.getElementById("emailStatus");
+  emailStatus.textContent = "Sending result to teacher…";
+  const testDate = document.getElementById("testDate").value.trim();
+  fetch("https://formsubmit.co/ajax/bichnguyen260887@gmail.com", {
+    method: "POST",
+    headers: { "Content-Type": "application/json", Accept: "application/json" },
+    body: JSON.stringify({
+      _subject: `EE Grade 1 Test Result — ${studentName}`,
+      _url: window.location.href,
+      _captcha: "false",
+      _template: "table",
+      "Student name": studentName,
+      "Parent phone": parentPhone,
+      "Date": testDate || "(not entered)",
+      "Total score": `${score} / ${total}`,
+      "Listening score": `${listeningScore} / 20`,
+      "Reading score": `${readingScore} / 15`
+    })
+  })
+  .then(r => r.json())
+  .then(data => {
+    console.log("FormSubmit response:", data);
+    if(data.success === "true" || data.success === true){
+      emailStatus.textContent = "✔ Result has been sent to the teacher.";
+    } else {
+      emailStatus.textContent = "⚠ Result not sent yet — this may be the first submission (check the teacher's inbox for an activation email). Please also tell your teacher your score.";
+    }
+  })
+  .catch((err) => {
+    console.log("FormSubmit error:", err);
+    emailStatus.textContent = "⚠ Could not send the result automatically. Please tell your teacher your score.";
+  });
+});
+
+function markQ(qDiv, ok, correctText){
+  qDiv.classList.remove("correct","wrong");
+  qDiv.classList.add(ok?"correct":"wrong");
+  let tag = qDiv.querySelector(".result-tag");
+  if(!tag){
+    tag = document.createElement("div");
+    tag.className="result-tag";
+    qDiv.appendChild(tag);
+  }
+  tag.className = "result-tag " + (ok?"ok":"bad");
+  tag.textContent = ok ? "✔ Correct" : `✘ Incorrect — ${correctText}`;
+}
+</script>
+
+</body>
+</html>
